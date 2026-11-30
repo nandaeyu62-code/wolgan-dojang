@@ -28,17 +28,27 @@ const photos = [
  {id:24,title:'산업 설비 외장과 점검 도어',category:'산업 설비'},
 ];
 const categories=['전체','프레스','공작기계','산업 설비'];
+const PAGE_SIZE=9;
 export default function WorkGallery(){
  const [filter,setFilter]=useState('전체');
+ const [page,setPage]=useState(1);
  const [selected,setSelected]=useState(0);
  const dialog=useRef<HTMLDialogElement>(null);
  const filtered=photos.filter(p=>filter==='전체'||p.category===filter);
+ const pageCount=Math.ceil(filtered.length/PAGE_SIZE);
+ const pageStart=(page-1)*PAGE_SIZE;
+ const visiblePhotos=filtered.slice(pageStart,pageStart+PAGE_SIZE);
  const current=filtered[selected]||filtered[0];
  const move=(direction:number)=>setSelected(index=>(index+direction+filtered.length)%filtered.length);
  const open=(index:number)=>{setSelected(index);dialog.current?.showModal();};
  return <section className="section wrap" id="work"><div className="section-heading"><div><p className="eyebrow dark">OUR WORK IN PICTURES</p><h2 className="display-title">YUJIN<br/><span>WORK GALLERY</span></h2></div><p>기계와 설비의 다양한 모습을 살펴보세요.<br/>사진을 누르면 크게 볼 수 있습니다.</p></div>
- <div className="filters" role="group" aria-label="작업사진 유형">{categories.map(c=><button key={c} aria-pressed={c===filter} onClick={()=>setFilter(c)}>{c}</button>)}</div>
- <div className="work-grid">{filtered.map((photo,index)=><article className="work-card" key={photo.id}><button className="work-photo" type="button" onClick={()=>open(index)} aria-label={`${photo.title} 사진 크게 보기`}><Image src={`/hero/machine-${photo.id}.webp`} alt={photo.title} fill sizes="(max-width:700px) 100vw, 33vw" style={{objectFit:'cover'}}/><span className="work-photo-hint">크게 보기</span></button><p className="work-category">{photo.category}</p><h3>{photo.title}</h3></article>)}</div>
+ <div className="filters" role="group" aria-label="작업사진 유형">{categories.map(c=><button key={c} aria-pressed={c===filter} onClick={()=>{setFilter(c);setPage(1);setSelected(0);}}>{c}</button>)}</div>
+ <div className="work-grid" id="work-photos">{visiblePhotos.map((photo,index)=><article className="work-card" key={photo.id}><button className="work-photo" type="button" onClick={()=>open(pageStart+index)} aria-label={`${photo.title} 사진 크게 보기`}><Image src={`/hero/machine-${photo.id}.webp`} alt={photo.title} fill sizes="(max-width:700px) 100vw, 33vw" style={{objectFit:'cover'}}/><span className="work-photo-hint">크게 보기</span></button><p className="work-category">{photo.category}</p><h3>{photo.title}</h3></article>)}</div>
+ <div className="work-pagination" role="navigation" aria-label="작업사진 페이지">
+ <button type="button" disabled={page===1} aria-controls="work-photos" onClick={()=>setPage(p=>p-1)}>이전</button>
+ {Array.from({length:pageCount},(_,index)=>index+1).map(number=><button type="button" key={number} aria-label={`${number}페이지`} aria-current={page===number?'page':undefined} aria-controls="work-photos" onClick={()=>setPage(number)}>{number}</button>)}
+ <button type="button" disabled={page===pageCount} aria-controls="work-photos" onClick={()=>setPage(p=>p+1)}>다음</button>
+ </div><p className="work-page-status" role="status">전체 {filtered.length}장 · {page} / {pageCount} 페이지</p>
  <dialog ref={dialog} className="work-dialog" aria-label="작업사진 크게 보기" onClick={event=>{if(event.target===event.currentTarget)dialog.current?.close();}} onKeyDown={event=>{if(event.key==='ArrowLeft'){event.preventDefault();move(-1);}if(event.key==='ArrowRight'){event.preventDefault();move(1);}}}>
  <div className="work-dialog-inner"><div className="work-dialog-header"><p>{current.title}</p><button autoFocus type="button" onClick={()=>dialog.current?.close()} aria-label="사진 닫기">닫기 ✕</button></div><div className="work-dialog-image"><Image src={`/hero/machine-${current.id}.webp`} alt={current.title} fill sizes="95vw" style={{objectFit:'contain'}}/></div><div className="work-dialog-controls"><button type="button" onClick={()=>move(-1)}>이전 사진</button><span aria-live="polite">{selected+1} / {filtered.length}</span><button type="button" onClick={()=>move(1)}>다음 사진</button></div></div>
  </dialog></section>;

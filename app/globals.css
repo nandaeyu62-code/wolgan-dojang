@@ -76,3 +76,11 @@ header .brand{font-size:37.5px}
 
 /* Center the contact section after removing the inquiry form. */
 .contact-details{text-align:center}.contact-details .contact-info{margin-left:auto;margin-right:auto}
+/* Work gallery pagination */
+.work-pagination{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;margin-top:42px}
+.work-pagination button{min-width:44px;min-height:44px;padding:10px 15px;border:1px solid #aab8c3;border-radius:8px;background:transparent;color:#1c232b;font:inherit;cursor:pointer}
+.work-pagination button[aria-current="page"]{background:#216db2;border-color:#216db2;color:#fff;font-weight:700}
+.work-pagination button:hover:not(:disabled){background:#174f8a;border-color:#174f8a;color:#fff}
+.work-pagination button:focus-visible{outline:3px solid #216db2;outline-offset:3px}
+.work-pagination button:disabled{opacity:.4;cursor:default}
+.work-page-status{text-align:center;color:#616e78;font-size:14px;margin-top:15px}
