@@ -26,6 +26,20 @@ const photos = [
  {id:22,title:'대형 프레스와 노란색 나선 계단',category:'프레스'},
  {id:23,title:'흰색과 청록색 가공 장비',category:'공작기계'},
  {id:24,title:'산업 설비 외장과 점검 도어',category:'산업 설비'},
+ {id:25,title:'원형 산업용 탱크와 배관',category:'산업 설비'},
+ {id:26,title:'회색 프레스와 노란색 구동부 커버',category:'프레스'},
+ {id:27,title:'프레스와 공장 내 설비',category:'프레스'},
+ {id:28,title:'흰색 기계 구조물과 프레임',category:'공작기계'},
+ {id:29,title:'흰색 공작기계와 제어 패널',category:'공작기계'},
+ {id:30,title:'기계 베이스와 도장 부품',category:'공작기계'},
+ {id:31,title:'기계 기둥과 원형 기어 조립체',category:'공작기계'},
+ {id:32,title:'흰색 프레스와 노란색 안전 구조물',category:'프레스'},
+ {id:33,title:'노란색 산업용 로봇',category:'산업 설비'},
+ {id:34,title:'야외 갠트리 크레인',category:'산업 설비'},
+ {id:35,title:'연두색 산업 설비와 외장 부품',category:'산업 설비'},
+ {id:36,title:'회색 기어 가공 장비와 제어반',category:'공작기계'},
+ {id:37,title:'연두색 설비와 배관 장치',category:'산업 설비'},
+ {id:38,title:'파란색 철골 구조물과 컨베이어',category:'산업 설비'},
 ];
 const categories=['전체','프레스','공작기계','산업 설비'];
 const PAGE_SIZE=9;
